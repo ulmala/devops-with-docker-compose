@@ -12,14 +12,25 @@ services:
     environment:
       - REQUEST_ORIGIN=http://localhost:5001
       - REDIS_HOST=redis
-      - REDIS_PORT=6379
+      - POSTGRES_HOST=db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DATABASE=postgres
     depends_on:
       - redis
+      - db
     restart: unless-stopped
   redis:
     image: redis
     volumes:
       - redis-data:/data
+  db:
+    image: postgres:18
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+    restart: unless-stopped
 
 volumes:
   redis-data:
