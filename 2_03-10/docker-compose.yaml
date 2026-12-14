@@ -1,0 +1,13 @@
+services:
+  frontend:
+    image: k0rkk1/example-frontend
+    platform: linux/amd64
+    ports:
+      - 5001:5001
+  backend:
+    image: k0rkk1/example-backend
+    platform: linux/amd64
+    ports:
+      - 8080:8080
+    environment:
+      - REQUEST_ORIGIN=http://localhost:5000
