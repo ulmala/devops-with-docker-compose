@@ -23,14 +23,13 @@ services:
   redis:
     image: redis
     volumes:
-      - redis-data:/data
+      - ./redis-data:/data
   db:
     image: postgres:18
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=postgres
+    volumes:
+      - ./database:/var/lib/postgresql
     restart: unless-stopped
-
-volumes:
-  redis-data:
